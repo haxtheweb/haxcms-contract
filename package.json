@@ -10,6 +10,8 @@
   },
   "scripts": {
     "check": "node scripts/check.mjs",
+    "http": "node scripts/http.mjs",
+    "http:local": "node scripts/http-local.mjs",
     "test": "node --test",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

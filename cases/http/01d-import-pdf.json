@@ -1,0 +1,163 @@
+{
+  "id": "01d-import-pdf",
+  "title": "Create a site from a PDF",
+  "before": [
+    {
+      "does": "read the document course.pdf",
+      "api": "system",
+      "method": "POST",
+      "path": "/actions/import-pdf",
+      "form": {
+        "upload": {
+          "file": "course.pdf"
+        },
+        "method": "site"
+      },
+      "keep": {
+        "ITEMS": "/data/items"
+      }
+    }
+  ],
+  "build": {
+    "structure": "import",
+    "items": "{{ITEMS}}"
+  },
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Clean Two",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+            "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+            "category": [
+              "Course"
+            ],
+            "hidden": false,
+            "priority": 0,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Sidebar",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+              "icon": "icons:record-voice-over",
+              "hexCode": "#3f51b5",
+              "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          },
+          "build": {
+            "structure": "import"
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "unit-one",
+          "order": 0,
+          "parent": null,
+          "title": "Unit One",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false
+          }
+        },
+        "L1": {
+          "id": "L1",
+          "indent": 1,
+          "location": "pages/L1/index.html",
+          "slug": "unit-one/lesson-a",
+          "order": 0,
+          "parent": "L0",
+          "title": "Lesson A",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false
+          }
+        },
+        "L2": {
+          "id": "L2",
+          "indent": 1,
+          "location": "pages/L2/index.html",
+          "slug": "unit-one/lesson-b",
+          "order": 1,
+          "parent": "L0",
+          "title": "Lesson B",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false
+          }
+        },
+        "L3": {
+          "id": "L3",
+          "indent": 0,
+          "location": "pages/L3/index.html",
+          "slug": "unit-two",
+          "order": 1,
+          "parent": null,
+          "title": "Unit Two",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Intro with bold and italic and a link.</p><ol>\n<li>Numbered one</li>\n<li>Numbered two</li>\n</ol><p>– nested bullet Red square</p>",
+        "L1": "<p>Name Value A 1</p>",
+        "L2": "<p>Text B.</p>",
+        "L3": "<p>Final text.</p>"
+      }
+    }
+  }
+}

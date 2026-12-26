@@ -1,0 +1,61 @@
+{
+  "id": "46-archive-site",
+  "title": "Delete (archive) a site",
+  "steps": [
+    {
+      "does": "add the page \"Unit\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Unit",
+          "contents": "<p>u</p>"
+        },
+        "order": 1
+      },
+      "keep": {
+        "L1": "/data/id"
+      }
+    },
+    {
+      "does": "archive the site",
+      "api": "system",
+      "method": "POST",
+      "path": "/sites/{{SITE}}/archive",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        }
+      },
+      "expect": {
+        "body": {
+          "/data/archivedName": "{{SITE}}"
+        }
+      }
+    },
+    {
+      "does": "list the sites",
+      "api": "system",
+      "method": "GET",
+      "path": "/sites",
+      "expect": {
+        "without": [
+          "\"{{SITE}}\""
+        ]
+      }
+    },
+    {
+      "does": "look for the site where it was",
+      "api": "server",
+      "method": "GET",
+      "path": "{{SITE_ADDRESS}}/site.json",
+      "expect": {
+        "status": 404
+      }
+    }
+  ],
+  "expect": {}
+}

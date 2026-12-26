@@ -1,0 +1,103 @@
+{
+  "id": "10-switch-theme",
+  "title": "Switch the theme",
+  "steps": [
+    {
+      "does": "switch the theme",
+      "method": "PATCH",
+      "path": "/v1/site/appearance",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "manifest": {
+          "theme": {
+            "manifest-metadata-theme-element": "polaris-flex-theme"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "polaris-flex-theme",
+            "path": "@haxtheweb/polaris-theme/lib/polaris-flex-theme.js",
+            "name": "Polaris Flex",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
+            "description": "Penn State department and unit sites in the Polaris style, with a blue top navigation bar that stays as you scroll.",
+            "category": [
+              "Website",
+              "Organization"
+            ],
+            "hidden": false,
+            "priority": -1,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Top nav",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {}
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "home",
+          "order": 0,
+          "parent": null,
+          "title": "Home",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "hideInMenu": false,
+            "tags": [],
+            "locked": false
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Edit this page to get started on your HAX site!</p>"
+      }
+    }
+  }
+}

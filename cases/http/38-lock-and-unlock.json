@@ -1,0 +1,203 @@
+{
+  "id": "38-lock-and-unlock",
+  "title": "Lock and unlock a page",
+  "steps": [
+    {
+      "does": "add the page \"Locked\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Locked",
+          "contents": "<p>x</p>"
+        },
+        "order": 1
+      },
+      "keep": {
+        "L1": "/data/id"
+      }
+    },
+    {
+      "does": "add the page \"Unlocked\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Unlocked",
+          "contents": "<p>y</p>"
+        },
+        "order": 2
+      },
+      "keep": {
+        "L2": "/data/id"
+      }
+    },
+    {
+      "does": "lock the page",
+      "method": "PATCH",
+      "path": "/v1/items/{{L1}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setLocked",
+        "locked": true
+      }
+    },
+    {
+      "does": "lock the page",
+      "method": "PATCH",
+      "path": "/v1/items/{{L2}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setLocked",
+        "locked": true
+      }
+    },
+    {
+      "does": "unlock the page",
+      "method": "PATCH",
+      "path": "/v1/items/{{L2}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setLocked",
+        "locked": false
+      }
+    }
+  ],
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Clean Two",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+            "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+            "category": [
+              "Course"
+            ],
+            "hidden": false,
+            "priority": 0,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Sidebar",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+              "icon": "icons:record-voice-over",
+              "hexCode": "#3f51b5",
+              "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "home",
+          "order": 0,
+          "parent": null,
+          "title": "Home",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "hideInMenu": false,
+            "tags": [],
+            "locked": false
+          }
+        },
+        "L1": {
+          "id": "L1",
+          "indent": 0,
+          "location": "pages/L1/index.html",
+          "slug": "locked",
+          "order": 1,
+          "parent": null,
+          "title": "Locked",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": true,
+            "hideInMenu": false,
+            "images": [],
+            "videos": [],
+            "files": []
+          }
+        },
+        "L2": {
+          "id": "L2",
+          "indent": 0,
+          "location": "pages/L2/index.html",
+          "slug": "unlocked",
+          "order": 2,
+          "parent": null,
+          "title": "Unlocked",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": [],
+            "files": []
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Edit this page to get started on your HAX site!</p>",
+        "L1": "<p>x</p>",
+        "L2": "<p>y</p>"
+      }
+    }
+  }
+}
