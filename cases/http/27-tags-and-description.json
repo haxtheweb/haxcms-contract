@@ -1,0 +1,157 @@
+{
+  "id": "27-tags-and-description",
+  "title": "Update page metadata (tags, description)",
+  "steps": [
+    {
+      "does": "add the page \"Plants\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Plants",
+          "contents": "<p>x</p>"
+        },
+        "order": 1
+      },
+      "keep": {
+        "L1": "/data/id"
+      }
+    },
+    {
+      "does": "tag the page",
+      "method": "PATCH",
+      "path": "/v1/items/{{L1}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setTags",
+        "tags": "biology,plants"
+      }
+    },
+    {
+      "does": "describe the page",
+      "method": "PATCH",
+      "path": "/v1/items/{{L1}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setDescription",
+        "description": "Short description."
+      }
+    }
+  ],
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Clean Two",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+            "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+            "category": [
+              "Course"
+            ],
+            "hidden": false,
+            "priority": 0,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Sidebar",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+              "icon": "icons:record-voice-over",
+              "hexCode": "#3f51b5",
+              "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0",
+        "L1"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "home",
+          "order": 0,
+          "parent": null,
+          "title": "Home",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "hideInMenu": false,
+            "tags": [],
+            "locked": false
+          }
+        },
+        "L1": {
+          "id": "L1",
+          "indent": 0,
+          "location": "pages/L1/index.html",
+          "slug": "plants",
+          "order": 1,
+          "parent": null,
+          "title": "Plants",
+          "description": "Short description.",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": [],
+            "tags": [
+              "biology",
+              "plants"
+            ],
+            "files": []
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Edit this page to get started on your HAX site!</p>",
+        "L1": "<p>x</p>"
+      }
+    }
+  }
+}

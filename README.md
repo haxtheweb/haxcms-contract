@@ -26,6 +26,16 @@ It changes nothing. It exits 1 when a copy doesn't match its source and says whi
 
 The check runs every night on each repository's main branch, and the HAX release runs it before anything is tagged. It doesn't run on a backend's pull requests: a shared change is a pull request in each repository, and they can't all land at once.
 
+## Test a backend
+
+The [HTTP cases](cases/README.md) make sites on a running backend and check exactly what it did, over HTTP alone. A backend in any language can be tested with them:
+
+```sh
+HAXCMS_PASSWORD=... npm run http -- --url http://localhost:3000 --user admin
+```
+
+haxcms-nodejs and haxcms-php are tested every night.
+
 ## Change a shared piece
 
 1. Change it at its source, as `contract.json` names it.

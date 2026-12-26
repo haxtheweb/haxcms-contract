@@ -1,0 +1,228 @@
+{
+  "id": "25-null-and-blank-titles",
+  "title": "A title that is the text \"null\" or blank becomes \"New page\"",
+  "steps": [
+    {
+      "does": "add the page \"null\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "null",
+          "contents": "<p>x</p>"
+        },
+        "order": 1
+      },
+      "keep": {
+        "L1": "/data/id"
+      }
+    },
+    {
+      "does": "add the page \"Kept\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Kept",
+          "contents": "<p>y</p>"
+        },
+        "order": 2
+      },
+      "keep": {
+        "L2": "/data/id"
+      }
+    },
+    {
+      "does": "name the page \"NULL\"",
+      "method": "PATCH",
+      "path": "/v1/items/{{L2}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setTitle",
+        "title": "NULL"
+      }
+    },
+    {
+      "does": "add the page \"Spaces\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Spaces",
+          "contents": "<p>z</p>"
+        },
+        "order": 3
+      },
+      "keep": {
+        "L3": "/data/id"
+      }
+    },
+    {
+      "does": "name the page \"   \"",
+      "method": "PATCH",
+      "path": "/v1/items/{{L3}}",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "operation": "setTitle",
+        "title": "   "
+      }
+    }
+  ],
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Clean Two",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+            "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+            "category": [
+              "Course"
+            ],
+            "hidden": false,
+            "priority": 0,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Sidebar",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+              "icon": "icons:record-voice-over",
+              "hexCode": "#3f51b5",
+              "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "home",
+          "order": 0,
+          "parent": null,
+          "title": "Home",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "hideInMenu": false,
+            "tags": [],
+            "locked": false
+          }
+        },
+        "L1": {
+          "id": "L1",
+          "indent": 0,
+          "location": "pages/L1/index.html",
+          "slug": "new-page",
+          "order": 1,
+          "parent": null,
+          "title": "New page",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": []
+          }
+        },
+        "L2": {
+          "id": "L2",
+          "indent": 0,
+          "location": "pages/L2/index.html",
+          "slug": "new-page-1",
+          "order": 2,
+          "parent": null,
+          "title": "New page",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": [],
+            "files": []
+          }
+        },
+        "L3": {
+          "id": "L3",
+          "indent": 0,
+          "location": "pages/L3/index.html",
+          "slug": "new-page-2",
+          "order": 3,
+          "parent": null,
+          "title": "New page",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": [],
+            "files": []
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Edit this page to get started on your HAX site!</p>",
+        "L1": "<p>x</p>",
+        "L2": "<p>y</p>",
+        "L3": "<p>z</p>"
+      }
+    }
+  }
+}

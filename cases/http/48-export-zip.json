@@ -1,0 +1,175 @@
+{
+  "id": "48-export-zip",
+  "title": "Export the site as a zip",
+  "steps": [
+    {
+      "does": "add the page \"Unit\"",
+      "method": "POST",
+      "path": "/v1/items",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        },
+        "node": {
+          "title": "Unit",
+          "contents": "<p>u</p>"
+        },
+        "order": 1
+      },
+      "keep": {
+        "L1": "/data/id"
+      }
+    },
+    {
+      "does": "export the site as a zip",
+      "api": "system",
+      "method": "POST",
+      "path": "/sites/{{SITE}}/download",
+      "body": {
+        "site": {
+          "name": "{{SITE}}"
+        }
+      },
+      "keep": {
+        "LINK": "/data/link"
+      }
+    },
+    {
+      "does": "download the zip",
+      "api": "server",
+      "method": "GET",
+      "path": "{{LINK}}",
+      "expect": {
+        "zip": {
+          "only": "^(site\\.json|index\\.html|manifest\\.json|pages/.+|files/.+|\\.htaccess|\\.nojekyll|\\.github/workflows/deploy\\.yml|\\.git/.*)$",
+          "entries": [
+            ".github/workflows/deploy.yml",
+            ".htaccess",
+            ".nojekyll",
+            "files/.gitkeep",
+            "files/.htaccess",
+            "files/files.json",
+            "index.html",
+            "manifest.json",
+            "pages/.gitkeep",
+            "pages/L1/index.html",
+            "pages/L1/index.json",
+            "pages/L1/index.md",
+            "pages/L1/index.xml",
+            "pages/L1/index.yaml",
+            "pages/L0/index.html",
+            "pages/L0/index.json",
+            "pages/L0/index.md",
+            "pages/L0/index.xml",
+            "pages/L0/index.yaml",
+            "site.json"
+          ]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "SITE": {
+      "site": {
+        "id": "SITE_ID",
+        "title": "SITE",
+        "author": "",
+        "description": "Contract test site",
+        "license": "by-sa",
+        "metadata": {
+          "author": {},
+          "site": {
+            "name": "SITE",
+            "logo": "assets/future-traveler.png",
+            "settings": {
+              "lang": "en-US",
+              "publishPagesOn": true,
+              "canonical": true,
+              "pathauto": true
+            },
+            "git": {
+              "vendor": "github",
+              "branch": "gh-pages"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "path": "@haxtheweb/clean-two/clean-two.js",
+            "name": "Clean Two",
+            "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+            "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+            "category": [
+              "Course"
+            ],
+            "hidden": false,
+            "priority": 0,
+            "terrible": false,
+            "supportedPalettes": null,
+            "layout": "Sidebar",
+            "designSystem": null,
+            "inspiredBy": null,
+            "inspiredByTheme": null,
+            "acceptsDesignSystems": false,
+            "variables": {
+              "icon": "icons:record-voice-over",
+              "hexCode": "#3f51b5",
+              "cssVariable": "--simple-colors-default-theme-light-blue-7"
+            }
+          },
+          "node": {
+            "fields": {}
+          },
+          "platform": {
+            "audience": "expert",
+            "features": {},
+            "allowedBlocks": []
+          }
+        },
+        "location": "SITES/SITE/index.html"
+      },
+      "order": [
+        "L0",
+        "L1"
+      ],
+      "items": {
+        "L0": {
+          "id": "L0",
+          "indent": 0,
+          "location": "pages/L0/index.html",
+          "slug": "home",
+          "order": 0,
+          "parent": null,
+          "title": "Home",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "hideInMenu": false,
+            "tags": [],
+            "locked": false
+          }
+        },
+        "L1": {
+          "id": "L1",
+          "indent": 0,
+          "location": "pages/L1/index.html",
+          "slug": "unit",
+          "order": 1,
+          "parent": null,
+          "title": "Unit",
+          "description": "",
+          "metadata": {
+            "published": true,
+            "locked": false,
+            "hideInMenu": false,
+            "images": [],
+            "videos": []
+          }
+        }
+      },
+      "pages": {
+        "L0": "<p>Edit this page to get started on your HAX site!</p>",
+        "L1": "<p>u</p>"
+      }
+    }
+  }
+}
