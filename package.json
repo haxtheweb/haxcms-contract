@@ -1,0 +1,23 @@
+{
+  "name": "@haxtheweb/haxcms-contract",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What makes a HAXcms backend: the pieces it carries and the cases it passes",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "schema": "HAXCMS-CONTRACT-V0",
+  "about": "Every piece a HAXcms backend carries or passes: where its one source is, and where each backend keeps its copy. scripts/check.mjs reads this.",
+  "branches": {
+    "haxcms-nodejs": "main",
+    "haxcms-php": "master",
+    "json-outline-schema": "master",
+    "haxcms-plugins": "main",
+    "webcomponents": "master"
+  },
+  "pieces": [
+    {
+      "id": "site-api",
+      "area": "api",
+      "title": "Site API (OpenAPI)",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/openapi/site-spec.yaml"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/siteRoutes/openapi/site-spec.yaml"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "system-api",
+      "area": "api",
+      "title": "System API (OpenAPI)",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/openapi/system-spec.yaml"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/systemRoutes/openapi/system-spec.yaml"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "api-codes",
+      "area": "api",
+      "title": "Codes for the messages the API answers",
+      "source": {
+        "repo": "webcomponents",
+        "path": "elements/haxcms-elements/lib/haxcms-api-codes.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "src/lib/haxcmsApiCodes.json"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/haxcms-api-codes.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "site-folder",
+      "area": "site",
+      "title": "What a site folder may hold",
+      "source": {
+        "repo": "json-outline-schema",
+        "path": "schema/haxcms-site-contract.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "src/boilerplate/site-contract.json"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/boilerplate/site-contract.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "boilerplate",
+      "area": "site",
+      "title": "What a new site and page start from",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/boilerplate"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/boilerplate"
+        }
+      ],
+      "compare": "folder"
+    },
+    {
+      "id": "core-config",
+      "area": "site",
+      "title": "Themes, languages, fields, publishers and skeletons that ship",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/coreConfig"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/coreConfig"
+        }
+      ],
+      "compare": "folder"
+    },
+    {
+      "id": "licenses",
+      "area": "site",
+      "title": "The license list",
+      "source": {
+        "repo": "webcomponents",
+        "path": "elements/license-element/lib/licenses.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "src/lib/licenses.json"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/licenses.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "entities",
+      "area": "entities",
+      "title": "The entity registry",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/lib/entities.yaml"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/entities.yaml"
+        }
+      ],
+      "compare": "yaml"
+    },
+    {
+      "id": "entity-schema",
+      "area": "entities",
+      "title": "The format of the entity registry",
+      "source": {
+        "repo": "json-outline-schema",
+        "path": "schema/entity-registry.schema.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "test/conformance/entity-registry.schema.json"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/conformance/entity-registry.schema.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "entity-cases",
+      "area": "entities",
+      "title": "What storing, reading and saving must do",
+      "source": {
+        "repo": "json-outline-schema",
+        "path": "conformance/entities"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "test/conformance/entities"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/conformance/entities"
+        }
+      ],
+      "compare": "json-folder"
+    },
+    {
+      "id": "sanitize-policy",
+      "area": "content",
+      "title": "What stored content may hold",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/lib/haxcmsSanitizePolicy.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/haxcms-sanitize-policy.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "block-attributes",
+      "area": "content",
+      "title": "What a block edit may set",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/lib/haxcmsBlockAttributes.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/haxcms-block-attributes.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "unicode-tables",
+      "area": "content",
+      "title": "Letter tables for addresses and search",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "src/lib/unicode-tables.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/unicode-tables.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-block-operations",
+      "area": "cases",
+      "title": "Block edits",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/block-operations-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/block-operations-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-consent-frames",
+      "area": "cases",
+      "title": "Consent for embeds",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/consent-frames-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/consent-frames-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-outline-order",
+      "area": "cases",
+      "title": "Page order",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/outline-order-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/outline-order-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-overview-stats",
+      "area": "cases",
+      "title": "Site overview numbers",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/overview-stats-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/overview-stats-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-page-description",
+      "area": "cases",
+      "title": "Automatic page descriptions",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/page-description-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/page-description-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-platform-update",
+      "area": "cases",
+      "title": "Platform settings updates",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/platform-update-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/platform-update-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-readability",
+      "area": "cases",
+      "title": "Reading level",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/readability-parity.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/readability-parity.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-same-as",
+      "area": "cases",
+      "title": "Profiles elsewhere",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/same-as-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/same-as-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-sanitize",
+      "area": "cases",
+      "title": "Cleaning stored content",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/sanitize-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/sanitize-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-search-index",
+      "area": "cases",
+      "title": "The search index",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/search-index-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/search-index-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-settings-value",
+      "area": "cases",
+      "title": "Setting values",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/settings-value-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/settings-value-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-site-rename",
+      "area": "cases",
+      "title": "Renaming a site",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/site-rename-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/site-rename-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-skeleton-choices",
+      "area": "cases",
+      "title": "Skeleton choices",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/skeleton-choices-cases.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/skeleton-choices-cases.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-skeleton-choices-list",
+      "area": "cases",
+      "title": "Lists in skeleton choices",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/skeleton-choices-list-cases.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/skeleton-choices-list-cases.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "cases-slug",
+      "area": "cases",
+      "title": "Page addresses",
+      "source": {
+        "repo": "haxcms-nodejs",
+        "path": "test/fixtures/slug-vectors.json"
+      },
+      "copies": [
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/tests/fixtures/slug-vectors.json"
+        }
+      ],
+      "compare": "bytes"
+    },
+    {
+      "id": "plugins",
+      "area": "plugins",
+      "title": "The plugin spec, reference engine, conformance cases and core plugins",
+      "source": {
+        "repo": "haxcms-plugins",
+        "path": "."
+      },
+      "copies": [
+        {
+          "repo": "haxcms-nodejs",
+          "path": "src/lib/plugins/spec"
+        },
+        {
+          "repo": "haxcms-php",
+          "path": "system/backend/php/lib/plugins/spec"
+        }
+      ],
+      "compare": "plugin-spec"
+    }
+  ]
+}
