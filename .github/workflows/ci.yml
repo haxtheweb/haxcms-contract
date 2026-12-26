@@ -61,11 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - backend: nodejs
-            ref: main
-          - backend: php
-            ref: master
+        backend: [nodejs, php]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,14 +74,12 @@ jobs:
         with:
           persist-credentials: false
           repository: haxtheweb/create
-          ref: main
           path: create
       - name: Checkout the backend
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           repository: haxtheweb/haxcms-${{ matrix.backend }}
-          ref: ${{ matrix.ref }}
           path: haxcms-${{ matrix.backend }}
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -101,7 +95,7 @@ jobs:
       - name: Install haxcms-nodejs (no lifecycle scripts)
         if: matrix.backend == 'nodejs'
         working-directory: haxcms-nodejs
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: yarn install --frozen-lockfile --ignore-scripts
       - name: Run
         working-directory: haxcms-contract
         run: npm run http:local -- --backend "${{ matrix.backend }}" --summary "$GITHUB_STEP_SUMMARY"
